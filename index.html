@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vellum">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroma Atlas — Historical Pigments &amp; Silk Road Provenance</title>
+  <meta name="description" content="An interactive archival atlas of 18 ancient pigments, Silk Road trade routes, and conservation chemistry (75,000 BCE – 1831 CE), curated by Sienna." />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-eyebrow">Atelier Chromatica · Curated by Sienna</div>
+        <h1>Chroma Atlas <span class="zh-sub">· 古今颜料与丝路色志</span></h1>
+      </div>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#atlas-section">Trade Atlas</a>
+        <a href="#timeline-section">Chronology</a>
+        <a href="#mulling-slab">Mulling Slab</a>
+        <a href="#cabinet-section">Specimen Cabinet</a>
+        <button id="lang-toggle" class="btn-outline" type="button">中文故事</button>
+        <button id="theme-toggle" class="btn-outline" type="button">Candlelight Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-intro">
+      <div>
+        <h2>Every ancient color is a fossilized journey.</h2>
+        <p>
+          Explore how mineral veins in Badakhshan, sea snails in Tyre, kilns along the Nile and Wei rivers,
+          and cactus farms in Oaxaca traveled across empires to illuminate caves, manuscripts, and silk scrolls.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>18</strong><span>Archival Pigments</span></div>
+        <div class="stat-box"><strong>75,000 BCE</strong><span>Earliest Ochre</span></div>
+        <div class="stat-box"><strong>6 Corridors</strong><span>Trade Networks</span></div>
+        <div class="stat-box"><strong>Kubelka–Munk</strong><span>Optical Mulling</span></div>
+      </div>
+    </section>
+
+    <section id="atlas-section">
+      <div class="section-head">
+        <div>
+          <h2>I. Provenance &amp; Trade-Route Atlas</h2>
+          <p>Select any origin marker or timeline specimen to trace its historical diffusion and inspect workshop notes.</p>
+        </div>
+        <div id="family-filters" class="chip-bar" role="group" aria-label="Filter by color family">
+          <button class="chip is-active" type="button" data-family="All">All</button>
+          <button class="chip" type="button" data-family="Blue">Blue</button>
+          <button class="chip" type="button" data-family="Red">Red</button>
+          <button class="chip" type="button" data-family="Yellow">Yellow</button>
+          <button class="chip" type="button" data-family="Purple">Purple</button>
+          <button class="chip" type="button" data-family="Green">Green</button>
+          <button class="chip" type="button" data-family="Earth">Earth</button>
+          <button class="chip" type="button" data-family="Black">Black</button>
+        </div>
+      </div>
+
+      <div class="atlas-grid">
+        <div class="map-frame">
+          <svg id="world-map" viewBox="0 0 1000 500" role="img" aria-label="Historical pigment provenance and trade route map"></svg>
+          <div id="map-tooltip" class="map-tooltip" hidden></div>
+          <div class="map-legend">
+            <span><i class="legend-dot" style="background:#B55D35"></i>Silk Road</span>
+            <span><i class="legend-dot" style="background:#1F5CA9"></i>Maritime Monsoon</span>
+            <span><i class="legend-dot" style="background:#B81D4E"></i>Transatlantic Galleon</span>
+            <span><i class="legend-dot" style="background:#6D2E6B"></i>Mediterranean</span>
+            <span><i class="legend-dot" style="background:#2A7B52"></i>Regional</span>
+          </div>
+        </div>
+
+        <aside class="dossier-card" aria-live="polite">
+          <div class="dossier-top">
+            <div>
+              <div id="dossier-era" class="dossier-era"></div>
+              <h3 id="dossier-title"></h3>
+            </div>
+            <span id="dossier-hex" class="mono"></span>
+          </div>
+
+          <canvas id="dossier-canvas" width="420" height="76"></canvas>
+
+          <div class="meta-table">
+            <span class="meta-label">Formula</span><span id="dossier-formula" class="mono"></span>
+            <span class="meta-label">Origin</span><span id="dossier-origin"></span>
+            <span class="meta-label">Source</span><span id="dossier-source"></span>
+            <span class="meta-label">Rarity</span><span id="dossier-rarity"></span>
+            <span class="meta-label">Safety</span><span id="dossier-toxicity"></span>
+            <span class="meta-label">Masterwork</span><span id="dossier-masterwork"></span>
+          </div>
+
+          <div class="dossier-block">
+            <h4>Archival Story</h4>
+            <p id="dossier-story"></p>
+          </div>
+
+          <div class="dossier-block">
+            <h4>Workshop Recipe</h4>
+            <p id="dossier-recipe"></p>
+          </div>
+
+          <div class="dossier-block">
+            <h4>Recorded Trade Destinations</h4>
+            <ul id="dossier-routes" class="dossier-routes"></ul>
+          </div>
+
+          <button id="send-to-slab-btn" class="primary-btn" type="button">Load onto Conservator's Mulling Slab →</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="timeline-section">
+      <div class="section-head">
+        <div>
+          <h2>II. Chronological Ribbon (75,000 BCE – 1831 CE)</h2>
+          <p>Scroll through millennia of mineral discovery, furnace alchemy, and maritime trade.</p>
+        </div>
+      </div>
+      <div id="timeline-ribbon" class="timeline-ribbon"></div>
+    </section>
+
+    <section id="mulling-slab">
+      <div class="section-head">
+        <div>
+          <h2>III. Conservator's Mulling Slab</h2>
+          <p>Simulate subtractive Kubelka–Munk pigment blends and verify real-world historical compatibility.</p>
+        </div>
+      </div>
+
+      <div class="slab-grid">
+        <div>
+          <div id="slab-slots"></div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-pair="prussian-blue,indian-yellow">Prussian + Indian Yellow (Viridian)</button>
+            <button type="button" class="preset-btn" data-pair="orpiment,verdigris">Orpiment + Verdigris (Blackening Test)</button>
+            <button type="button" class="preset-btn" data-pair="ultramarine,malachite">Ultramarine + Malachite (青绿山水)</button>
+            <button type="button" class="preset-btn" data-pair="ultramarine,cinnabar">Ultramarine + Cinnabar (Violet)</button>
+          </div>
+        </div>
+
+        <div>
+          <canvas id="mix-canvas" width="480" height="92"></canvas>
+          <div class="mix-readout">
+            <strong id="mix-glaze-name"></strong>
+            <span class="mono"><span id="mix-hex"></span> · <span id="mix-rgb"></span></span>
+          </div>
+          <div id="compatibility-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cabinet-section">
+      <div class="section-head">
+        <div>
+          <h2>IV. Specimen Cabinet</h2>
+          <p id="cabinet-count">18 / 18 specimens</p>
+        </div>
+        <div class="cabinet-controls">
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Mineral">Mineral</option>
+            <option value="Synthetic">Synthetic</option>
+            <option value="Organic">Organic</option>
+            <option value="Earth">Earth</option>
+          </select>
+          <input id="cabinet-search" type="search" placeholder="Search name, origin, formula..." aria-label="Search specimens" />
+        </div>
+      </div>
+
+      <div id="specimen-grid" class="specimen-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Curated by <strong>Sienna</strong> at <em>Atelier Chromatica</em> ·
+      <a href="https://github.com/pigment-setup-5g/chroma-atlas">Source &amp; Scholar CLI on GitHub</a> ·
+      <a href="./docs/ESSAY.md">Read the Holiday Essay</a>
+    </p>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
