@@ -54,14 +54,14 @@ python3 -m unittest discover -s tests -v
 
 | Pigment | Era | Origin | Formula | Conservation Note |
 | :--- | :--- | :--- | :--- | :--- |
-| **Red Ochre** | c. 75,000 BCE | Blombos Cave, South Africa | $\text{Fe}_2\text{O}_3$ | Chemically inert & lightfast |
-| **Egyptian Blue** | c. 2200 BCE | Memphis, Nile Delta | $\text{CaCuSi}_4\text{O}_{10}$ | First human-made synthetic pigment |
-| **Tyrian Purple** | c. 1500 BCE | Tyre, Phoenicia | $\text{C}_{16}\text{H}_8\text{Br}_2\text{N}_2\text{O}_2$ | Up to 10,000 sea snails per gram |
-| **Orpiment (雌黄)** | c. 1400 BCE | Anatolia & Hunan | $\text{As}_2\text{S}_3$ | Blackens copper greens (`CuS`); origin of *信口雌黄* |
-| **Han Purple** | c. 500 BCE | Wei River Valley, China | $\text{BaCuSi}_2\text{O}_6$ | Fired barium-copper silicate on Terracotta Warriors |
+| **Red Ochre** | c. 75,000 BCE | Blombos Cave, South Africa | `Fe₂O₃` | Chemically inert & lightfast |
+| **Egyptian Blue** | c. 2200 BCE | Memphis, Nile Delta | `CaCuSi₄O₁₀` | First human-made synthetic pigment |
+| **Tyrian Purple** | c. 1500 BCE | Tyre, Phoenicia | `C₁₆H₈Br₂N₂O₂` | Up to 10,000 sea snails per gram |
+| **Orpiment (雌黄)** | c. 1400 BCE | Anatolia & Hunan | `As₂S₃` | Blackens copper greens (`CuS`); origin of *信口雌黄* |
+| **Han Purple** | c. 500 BCE | Wei River Valley, China | `BaCuSi₂O₆` | Fired barium-copper silicate on Terracotta Warriors |
 | **Maya Blue** | c. 300 CE | Yucatán, Mesoamerica | Indigo + Palygorskite | Acid-proof ancient organic–inorganic nanocomposite |
 | **Ultramarine** | c. 550 CE | Badakhshan, Afghanistan | Lazurite | Traveled the Silk Road to Dunhuang & Venice |
-| **Prussian Blue** | 1706 CE | Berlin → Dejima → Edo | $\text{Fe}_4[\text{Fe(CN)}_6]_3$ | Berlin accident behind Hokusai's *Great Wave* |
+| **Prussian Blue** | 1706 CE | Berlin → Dejima → Edo | `Fe₄[Fe(CN)₆]₃` | Berlin accident behind Hokusai's *Great Wave* |
 
 ---
 
